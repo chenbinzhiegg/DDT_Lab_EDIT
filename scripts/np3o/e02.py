@@ -13,7 +13,7 @@ def job(root, seed, batch, rows):
     tmp.rename(root/f'job{i}.json')
     return i
 
-def launch(root, size, worker='e02_worker.py'):
+def launch(root, size, worker='e02_worker.py',target=90):
     folder = root/'scripts/np3o'
     shutil.copy(Path(__file__).with_name(worker),folder/'e02_worker.py')
     if (root/'multi').exists():
@@ -30,7 +30,7 @@ def launch(root, size, worker='e02_worker.py'):
     return
     if args.e06:''')
     path.write_text(code)
-    cmd = [sys.executable,'-u','scripts/np3o/eval_spin30.py','--headless','--target','90','--num_envs',str(size),
+    cmd = [sys.executable,'-u','scripts/np3o/eval_spin30.py','--headless','--target',str(target),'--num_envs',str(size),
            '--seed','22000','--isolate','noise','--trace_dir',str(root),str(root/'base.pt')]
     env = dict(os.environ,PYTHONPATH=str(root/'source/ddt_lab')+os.pathsep+os.getenv('PYTHONPATH',''),NVIDIA_TF32_OVERRIDE='0')
     with (root/'sim.log').open('w') as log:
