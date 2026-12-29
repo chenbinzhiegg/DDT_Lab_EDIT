@@ -1,4 +1,5 @@
 # AI 接手规则
+此处已是独立 EDIT 副本。先读 README.md 和 experiments/README.md。lab.py 的训练规则仅适用于备用行走线。跳转线按 EGG 协议隔离加载，原仓库和基线只读。
 
 先读 STATUS.md 和 experiment.json，再读对应实验卡。只讨论时不修改文件。用户要求新课题时，在模板根目录用 `python3 lab.py new ../新目录 --robot d1h --terrain flat` 创建同级独立仓库。进入副本后工作，保留模板和其他项目原状。若已在副本，直接核对其状态。
 

@@ -1,0 +1,44 @@
+{
+  "version": "D1H-Spin90-v1.0",
+  "revision": "3acf68c38c07cb6468c0ff99869c38bb8839c4a2",
+  "models": {
+    "B0": {
+      "stage": "E02",
+      "path": "logs/np3o/d1h_spin_fixed/1798449951521/fit90/model_90.pt",
+      "sha256": "67f668cfd72ea892ae1ef87c9201e1435aa2e823e1de25431678a01992625909"
+    },
+    "B1": {
+      "stage": "E03",
+      "path": "logs/np3o/d1h_noise90/1798454834057/heading/heading_10.pt",
+      "sha256": "acbbfe4f5513ca8ad75aa04779e346166fcd8f4326383f676f352a3e7c56e14a"
+    },
+    "B2": {
+      "stage": "E06",
+      "path": "logs/np3o/d1h_e06/1798471653460/dev/PWL.pt",
+      "sha256": "47319c4a4d1b761394350f7d35fce37b11fcd431f663f97cc59cd0ec259af81c"
+    },
+    "B3": {
+      "stage": "E08-B",
+      "path": "logs/np3o/d1h_e08/1798472399645b/dev/average.pt",
+      "sha256": "73c9cde0e988e45ba1693e66ecd4d09b10a6b2a060f8f441a6c8ea5b4132dae1"
+    }
+  },
+  "groups": {
+    "clean": [
+      42,
+      16,
+      16
+    ],
+    "test1": [
+      18609,
+      256,
+      231
+    ],
+    "test2": [
+      19609,
+      256,
+      231
+    ]
+  },
+  "dev_seed": 42
+}
