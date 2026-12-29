@@ -65,6 +65,9 @@ def evaluate_jobs(env, runner, args, evaluate, cfg):
                 def forward(z, layer=layer, biases=bias):
                     return torch.cat([F.linear(u,layer.weight,b) for u,b in zip(z.split(batch),biases)])
                 layer.forward = forward
+            if (root/'multi').exists():
+                from e02b_blocks import configure
+                configure(policy,rows,batch,norms)
             torch.save(norms.sqrt().cpu(),dest/'norm.pt')
             def run(obs):
                 x = obs+shift

@@ -32,6 +32,9 @@ def export(root):
             delta = m[prefix+layer+'.weight']@x
             m[prefix+layer+'.bias'] -= delta
             norm += float(delta.square().sum())
+        if 'multi' in item['row']:
+            from e02b_blocks import change
+            norm += change(s,item['row'])
         assert abs(norm**.5-item['rank'][2])<1e-5
         path = out/(label+'.pt')
         if not path.exists():
@@ -67,6 +70,14 @@ def report(root, dest):
                     assert label not in data[seed]
                     data[seed][label]=v
                 records.append([i,seed,n,label,r['case'],json.dumps(r['h']),json.dumps(r['a']),*v,round(score['elapsed'],3)])
+    if (root/'multi').exists():
+        with (dest/'proposals.csv').open('w') as f:
+            w = csv.writer(f,lineterminator='\n')
+            w.writerow('round case j h a o t f b s l q'.split())
+            for i in range(6,14):
+                for r in load(root/f'job{i}.json')['rows']:
+                    j,*extra = r['multi']
+                    w.writerow([i-5,r['case'],j,r['h'][str(j)],r['a'][str(j)],*extra])
     with (dest/'rounds.csv').open('w') as f:
         writer = csv.writer(f,lineterminator="\n")
         writer.writerow('job seed n label case history current violations pass norm air final post batch_seconds'.split())

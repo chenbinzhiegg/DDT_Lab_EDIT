@@ -30,7 +30,7 @@ def enqueue(root):
     key = read(root/'key.json')
     mapping, unique = {}, {}
     def add(label,case,r):
-        sig = (case,*[tuple(sorted((int(j),v) for j,v in r[k].items() if v)) for k in ('h','a')])
+        sig = (case,tuple(r.get('multi',[])),*[tuple(sorted((int(j),v) for j,v in r[k].items() if v)) for k in ('h','a')])
         if sig not in unique:
             unique[sig] = dict(r,id=label,case=case)
         mapping[label] = unique[sig]['id']
