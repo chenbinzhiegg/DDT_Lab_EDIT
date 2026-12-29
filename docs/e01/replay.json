@@ -1,0 +1,602 @@
+{
+  "network/original": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.0,
+      null
+    ],
+    "history": [
+      0.0,
+      null
+    ],
+    "current": [
+      0.0,
+      null
+    ],
+    "actor": [
+      0.0,
+      null
+    ],
+    "raw_landing": [
+      0.0,
+      null
+    ],
+    "network": [
+      0.0,
+      null
+    ],
+    "phase": [
+      0.0,
+      null
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.0,
+      null
+    ]
+  },
+  "network/fault": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.10000002384185791,
+      0
+    ],
+    "history": [
+      0.3097515106201172,
+      0
+    ],
+    "current": [
+      0.18852663040161133,
+      0
+    ],
+    "actor": [
+      0.5178518295288086,
+      0
+    ],
+    "raw_landing": [
+      0.5178518295288086,
+      0
+    ],
+    "network": [
+      0.5178518295288086,
+      0
+    ],
+    "phase": [
+      0.5178518295288086,
+      0
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.5178518295288086,
+      0
+    ]
+  },
+  "network/history": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.10000002384185791,
+      0
+    ],
+    "history": [
+      9.5367431640625e-07,
+      null
+    ],
+    "current": [
+      0.13709962368011475,
+      0
+    ],
+    "actor": [
+      0.4910402297973633,
+      0
+    ],
+    "raw_landing": [
+      0.4910402297973633,
+      0
+    ],
+    "network": [
+      0.4910402297973633,
+      0
+    ],
+    "phase": [
+      0.4910402297973633,
+      0
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.4910402297973633,
+      0
+    ]
+  },
+  "network/current": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.10000002384185791,
+      0
+    ],
+    "history": [
+      0.3097515106201172,
+      0
+    ],
+    "current": [
+      0.08364617824554443,
+      0
+    ],
+    "actor": [
+      0.13245177268981934,
+      0
+    ],
+    "raw_landing": [
+      0.13245177268981934,
+      0
+    ],
+    "network": [
+      0.13245177268981934,
+      0
+    ],
+    "phase": [
+      0.13245177268981934,
+      0
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.13245177268981934,
+      0
+    ]
+  },
+  "network/both": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.10000002384185791,
+      0
+    ],
+    "history": [
+      9.5367431640625e-07,
+      null
+    ],
+    "current": [
+      1.430511474609375e-06,
+      null
+    ],
+    "actor": [
+      2.1457672119140625e-06,
+      null
+    ],
+    "raw_landing": [
+      2.1457672119140625e-06,
+      null
+    ],
+    "network": [
+      2.1457672119140625e-06,
+      null
+    ],
+    "phase": [
+      2.1457672119140625e-06,
+      null
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      2.1457672119140625e-06,
+      null
+    ]
+  },
+  "network/oracle": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.0,
+      null
+    ],
+    "history": [
+      0.0,
+      null
+    ],
+    "current": [
+      0.0,
+      null
+    ],
+    "actor": [
+      0.0,
+      null
+    ],
+    "raw_landing": [
+      0.0,
+      null
+    ],
+    "network": [
+      0.0,
+      null
+    ],
+    "phase": [
+      0.0,
+      null
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.0,
+      null
+    ]
+  },
+  "full/original": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.0,
+      null
+    ],
+    "history": [
+      0.0,
+      null
+    ],
+    "current": [
+      0.0,
+      null
+    ],
+    "actor": [
+      0.0,
+      null
+    ],
+    "raw_landing": [
+      0.0,
+      null
+    ],
+    "network": [
+      0.0,
+      null
+    ],
+    "phase": [
+      0.0,
+      null
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.0,
+      null
+    ]
+  },
+  "full/fault": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.10000002384185791,
+      0
+    ],
+    "phase_input": [
+      0.09769792854785919,
+      0
+    ],
+    "network_input": [
+      0.09769792854785919,
+      0
+    ],
+    "history": [
+      0.4076087474822998,
+      0
+    ],
+    "current": [
+      0.1715456247329712,
+      0
+    ],
+    "actor": [
+      0.772080659866333,
+      0
+    ],
+    "raw_landing": [
+      0.772080659866333,
+      0
+    ],
+    "network": [
+      0.772080659866333,
+      0
+    ],
+    "phase": [
+      0.772080659866333,
+      0
+    ],
+    "correction": [
+      0.054883603006601334,
+      0
+    ],
+    "action": [
+      2.5349864959716797,
+      0
+    ]
+  },
+  "full/history": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.10000002384185791,
+      0
+    ],
+    "phase_input": [
+      0.09769792854785919,
+      0
+    ],
+    "network_input": [
+      0.09769792854785919,
+      0
+    ],
+    "history": [
+      0.4252092242240906,
+      0
+    ],
+    "current": [
+      0.14876405894756317,
+      0
+    ],
+    "actor": [
+      0.7534227967262268,
+      0
+    ],
+    "raw_landing": [
+      0.7534227967262268,
+      0
+    ],
+    "network": [
+      0.7534227967262268,
+      0
+    ],
+    "phase": [
+      0.7534227967262268,
+      0
+    ],
+    "correction": [
+      0.054883603006601334,
+      0
+    ],
+    "action": [
+      2.5163471698760986,
+      0
+    ]
+  },
+  "full/current": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.10000002384185791,
+      0
+    ],
+    "phase_input": [
+      0.09769792854785919,
+      0
+    ],
+    "network_input": [
+      0.09769792854785919,
+      0
+    ],
+    "history": [
+      0.4076087474822998,
+      0
+    ],
+    "current": [
+      0.1673768162727356,
+      0
+    ],
+    "actor": [
+      0.7241633534431458,
+      0
+    ],
+    "raw_landing": [
+      0.7241633534431458,
+      0
+    ],
+    "network": [
+      0.7241633534431458,
+      0
+    ],
+    "phase": [
+      0.7241633534431458,
+      0
+    ],
+    "correction": [
+      0.054883603006601334,
+      0
+    ],
+    "action": [
+      2.1113157272338867,
+      0
+    ]
+  },
+  "full/both": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.10000002384185791,
+      0
+    ],
+    "phase_input": [
+      0.09769792854785919,
+      0
+    ],
+    "network_input": [
+      0.09769792854785919,
+      0
+    ],
+    "history": [
+      0.4252092242240906,
+      0
+    ],
+    "current": [
+      0.1641075313091278,
+      0
+    ],
+    "actor": [
+      0.5975677967071533,
+      0
+    ],
+    "raw_landing": [
+      0.5975677967071533,
+      0
+    ],
+    "network": [
+      0.5975677967071533,
+      0
+    ],
+    "phase": [
+      0.5975677967071533,
+      0
+    ],
+    "correction": [
+      0.054883603006601334,
+      0
+    ],
+    "action": [
+      2.0936739444732666,
+      0
+    ]
+  },
+  "full/oracle": {
+    "obs": [
+      0.0,
+      null
+    ],
+    "input": [
+      0.0,
+      null
+    ],
+    "phase_input": [
+      0.0,
+      null
+    ],
+    "network_input": [
+      0.0,
+      null
+    ],
+    "history": [
+      0.0,
+      null
+    ],
+    "current": [
+      0.0,
+      null
+    ],
+    "actor": [
+      0.0,
+      null
+    ],
+    "raw_landing": [
+      0.0,
+      null
+    ],
+    "network": [
+      0.0,
+      null
+    ],
+    "phase": [
+      0.0,
+      null
+    ],
+    "correction": [
+      0.0,
+      null
+    ],
+    "action": [
+      0.0,
+      null
+    ]
+  }
+}
