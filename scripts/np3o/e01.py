@@ -58,31 +58,36 @@ def prepare(out):
     (out/'hashes.json').write_text(json.dumps({f.name:digest(f) for f in out.glob('*.pt')},indent=2))
 
 
-def main():
-    out = ROOT/'runs'/sys.argv[1]
-    out.mkdir(parents=True)
-    prepare(out)
+def simulate(out, modes, groups, oracle=False):
     env = dict(os.environ, PYTHONPATH=str(out/'source/ddt_lab')+os.pathsep+os.getenv('PYTHONPATH',''),
                NVIDIA_TF32_OVERRIDE='0')
-    for name, n, seed in [('clean',16,42),('noise',64,21001)]:
+    for name, n, seed in groups:
         dest = out/name
         dest.mkdir()
         cmd = [sys.executable,'-u','scripts/np3o/eval_spin30.py','--headless','--target','90',
                '--num_envs',str(n),'--seed',str(seed),'--trace_dir',str(dest),'--save_full',
                '--output',str(dest/'result.json')]
-        if name == 'noise':
+        if name == 'noise' or name.startswith('hold'):
             cmd += ['--isolate','noise']
-        cmd += [str(out/f'{m}.pt') for m in MODES]
+        cmd += [str(out/f'{m}.pt') for m in modes]
         (dest/'command.json').write_text(json.dumps(cmd))
         with (dest/'sim.log').open('w') as log:
             subprocess.run(cmd,cwd=out,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-        res = json.loads((dest/'result.json').read_text())['results']
+        payload = json.loads((dest/'result.json').read_text())
+        if (payload['seed'], payload['num_envs'], payload['corruption']) != (seed, n, name != 'clean'):
+            raise ValueError(f'Protocol mismatch: {dest}')
+        res = payload['results']
         counts = {k:v['summary']['pass_all'] for k,v in res.items()}
         print(name,counts,flush=True)
+        if not oracle:
+            continue
         a,b = counts['base.pt'], counts['oracle.pt']
         if (name=='clean' and min(a,b)!=16) or abs(a-b)>3:
             raise RuntimeError('oracle gate failed')
 
 
 if __name__ == '__main__':
-    main()
+    out = ROOT/'runs'/sys.argv[1]
+    out.mkdir(parents=True)
+    prepare(out)
+    simulate(out, MODES, [('clean',16,42),('noise',64,21001)], oracle=True)

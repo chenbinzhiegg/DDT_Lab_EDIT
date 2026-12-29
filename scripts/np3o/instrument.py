@@ -68,6 +68,8 @@ class Recorder:
     def finish(self, ckpt):
         data = self.collect()
         torch.save({k:v.cpu() for k,v in data.items()},self.dest/(ckpt.stem+'_control.pt'))
+        if (ckpt.parent/'edits.json').exists():
+            return
         if ckpt.stem != 'base' or self.dest.name != 'clean':
             return
         report = {}

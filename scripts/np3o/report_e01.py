@@ -15,15 +15,23 @@ def report(root):
         if digest(root/file) != sha:
             raise ValueError(file)
     rows = []
-    for name, n, seed in [('clean',16,42), ('noise',64,21001)]:
+    manifest = root/'edits.json'
+    modes = json.loads(manifest.read_text()) if manifest.exists() else MODES
+    groups = [('clean',16,42), ('noise',64,21001)]
+    if (root/'hold21002').exists():
+        groups.extend((f'hold{i}',64,i) for i in (21002,21003))
+    for name, n, seed in groups:
         folder = root/name
         payload = json.loads((folder/'result.json').read_text())
-        if (payload['seed'],payload['num_envs'],payload['corruption']) != (seed,n,name=='noise'):
+        if (payload['seed'],payload['num_envs'],payload['corruption']) != (seed,n,name!='clean'):
             raise ValueError(name)
-        for mode in MODES:
+        selected = ('base','fault','OTL') if name.startswith('hold') else modes
+        if set(payload['results']) != {m+'.pt' for m in selected}:
+            raise ValueError('unexpected group membership')
+        for mode in selected:
             tr = torch.load(folder/f'{mode}_control.pt',map_location='cpu',weights_only=True)
             obs = tr['obs']
-            if obs.shape[1:] != (n,10,36) or tr['action'].shape != (*obs.shape[:2],8):
+            if obs.shape != (149,n,10,36) or tr['action'].shape != (*obs.shape[:2],8):
                 raise ValueError(obs.shape)
             intended = obs.clone()
             if mode not in ('base','oracle'):
