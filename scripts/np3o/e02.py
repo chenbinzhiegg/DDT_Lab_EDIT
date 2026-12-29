@@ -13,9 +13,9 @@ def job(root, seed, batch, rows):
     tmp.rename(root/f'job{i}.json')
     return i
 
-def launch(root, size):
+def launch(root, size, worker='e02_worker.py'):
     folder = root/'scripts/np3o'
-    shutil.copy(Path(__file__).with_name('e02_worker.py'),folder)
+    shutil.copy(Path(__file__).with_name(worker),folder/'e02_worker.py')
     if (root/'multi').exists():
         shutil.copy(Path(__file__).with_name('e02b_blocks.py'),folder)
     path = folder/'eval_spin30.py'
